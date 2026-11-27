@@ -1,0 +1,26 @@
+# Configuración exclusiva para las pruebas automatizadas (mvn test).
+# Usa H2 en memoria en modo compatible con MySQL para no depender de un servidor MySQL encendido.
+spring:
+  application:
+    name: TaskFlow API
+
+  datasource:
+    url: jdbc:h2:mem:taskflowtest;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+
+  # Cada prueba prepara sus propios datos
+  sql:
+    init:
+      mode: never
+
+taskflow:
+  environment: Pruebas
+  max-tasks: 100
