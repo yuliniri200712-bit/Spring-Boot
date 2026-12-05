@@ -30,3 +30,9 @@ taskflow:
     jwt:
       secret: ClaveSecretaSuperSeguraParaTaskFlowApi2026!
       expiration-ms: 28800000 # 8 horas
+    # Reto 5.2: orígenes (frontends) autorizados a consumir la API mediante CORS.
+    # Se separan por comas porque @Value no puede leer una lista YAML con guiones (- ...);
+    # Spring convierte este texto en List<String>. Para autorizar otro frontend, agréguelo aquí
+    # separado por comas (ej: "http://localhost:3000,http://localhost:5173").
+    cors:
+      allowed-origins: "http://localhost:3000"

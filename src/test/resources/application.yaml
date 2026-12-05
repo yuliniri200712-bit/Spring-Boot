@@ -28,3 +28,5 @@ taskflow:
     jwt:
       secret: ClaveSecretaSuperSeguraParaTaskFlowApi2026!
       expiration-ms: 28800000 # 8 horas
+    cors:
+      allowed-origins: "http://localhost:3000"
