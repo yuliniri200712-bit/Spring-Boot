@@ -1,0 +1,31 @@
+# Sesión 6.1: perfil de producción (se activa con SPRING_PROFILES_ACTIVE=prod en Render).
+# Las credenciales de MySQL (Aiven) NO se guardan en el repositorio: se leen de variables de entorno.
+server:
+  port: ${PORT:8081}
+  # Render atiende HTTPS en su proxy y reenvía la petición a la app por HTTP.
+  # Con esto Spring usa las cabeceras X-Forwarded-* y Swagger UI genera URLs https:// (sin errores de contenido mixto).
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: TaskFlow API
+
+  datasource:
+    url: ${SPRING_DB_URL}
+    username: ${SPRING_DB_USER}
+    # Necesaria para autenticarse en Aiven (si no, se usaría la contraseña local de application.yaml)
+    password: ${SPRING_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+taskflow:
+  security:
+    # Separados por comas porque @Value no puede leer una lista YAML con guiones (igual que en la Sesión 5.2).
+    # Los servicios de Render se publican en https://<nombre>.onrender.com
+    cors:
+      allowed-origins: "https://*.onrender.com,https://*.render.com,http://localhost:3000"
